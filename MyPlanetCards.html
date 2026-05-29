@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-align: center;
+            background: radial-gradient(circle, lightblue, lightgreen);
+        }
+        h1 {
+            color: darkblue; }
+            p {
+                color: darkgreen; }
+        
+      .card {
+        display:flex
+        justify-content: center;
+        gap:20px;
+        margin-top:25x;
+      }
+      .card {
+        background-color: white;
+        border: 3px solid red;
+        border-radius: 20px;
+        padding:30px;
+        width: 200px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+ }
+ .planet-name {
+    font-size:20px;
+    font-weight: bold;
+    color: darkblue;
+
+ }
+
+.planet-fact {
+    font-size:14px;
+    color: darkgreen;
+    margin-top:10px;
+}
+button {
+    background: red;
+    color:white;
+    border:none;
+    padding:12x 28px;
+    border-radius:8px;
+    cursor: pointer;
+    font-size:16px;
+    margin-top:10px;
+}
+
+
+    </style>
+</body>
+<h1>My Planet Cards</h1>
+<p>Explore the wonders of our solar system with these fun planet cards!</p>
+<button onclick="showPlanets()">Show Planets</button>
+<div class="cards">
+    <div id="card1"></div>
+    <div id="card2"></div>
+    <div id="card3"></div>
+</div>
+<script>
+    class planet  {
+        constructor(name, fact) {
+            this.name = name;
+            this.fact = fact;
+        }
+        describe() {
+            return this.name + ": " + this.fact;
+        }
+        
+    }
+    function showPlanets() {
+        
+           let p1= new planet("Mercury", "The smallest planet in our solar system.");
+          let p2= new planet("Venus", "The hottest planet, with a thick atmosphere.");
+           let p3= new planet("Earth", "Our home planet, the only one known to support life.");
+        
+
+       document.getElementById("card1").innerHTML = 
+       "<div class='card'><div class='planet-name'>" + p1.name + "</div>" + 
+       "<div class='planet-fact'>" + p1.describe() + "</div></div>";
+
+            document.getElementById("card2").innerHTML = 
+       "<div class='card'><div class='planet-name'>" + p2.name + "</div>" + 
+       "<div class='planet-fact'>" + p2.describe() + "</div></div>";
+
+            document.getElementById("card3").innerHTML = 
+       "<div class='card'><div class='planet-name'>" + p3.name + "</div>" + 
+       "<div class='planet-fact'>" + p3.describe() + "</div></div>";
+    }
+</script>
+</body>
+
+       
+
+
+</html>
